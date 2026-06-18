@@ -1,0 +1,55 @@
+<h2>Parent Component</h2>
+
+<p>
+  Child Response:
+  {{ childResponse }}
+</p>
+
+<button
+  (click)="increaseFromParent()">
+
+  Increment From Parent
+
+</button>
+
+<hr>
+
+<app-test-signal
+  [userName]="userName"
+  (userChanged)="receiveMessage($event)">
+</app-test-signal>
+
+<h2>Numbers</h2>
+
+@for(num of numbers(); track num) {
+
+  <div>
+    {{ num }}
+  </div>
+
+}
+
+Original:
+{{ name }}
+
+<br><br>
+
+Title Case:
+{{ name | titleCase }}
+
+<h2>Employees</h2>
+
+@for(emp of employees(); track emp.id) {
+
+  <div
+    [appHighlight]="emp.salary > 30000">
+
+    Id: {{ emp.id }}
+    Name: {{ emp.name }}
+    Salary: {{ emp.salary }}
+
+  </div>
+
+  <br>
+
+}

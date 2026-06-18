@@ -1,0 +1,13 @@
+<h2>Parent Component</h2>
+
+<p>
+  Message received from Child:
+  {{ childMessage }}
+</p>
+
+<hr>
+
+<app-test-child
+  [message]="parentMessage"
+  (sendMessage)="receiveMessage($event)">
+</app-test-child>
